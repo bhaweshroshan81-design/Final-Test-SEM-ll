@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factorial Calculator</title>
+    <link rel="stylesheet" href="styleSheet.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Factorial Calculator</h2>
+    <p>Enter a non-negative integer:</p>
+    <input type="number" id="numberInput" min="0" placeholder="e.g., 5">
+    <br>
+    <button onclick="calculateFactorial()">Calculate</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateFactorial() {
+        const inputElement = document.getElementById('numberInput');
+        const resultElement = document.getElementById('result');
+        const num = parseInt(inputElement.value);
+
+        if (isNaN(num) || num < 0) {
+            resultElement.innerHTML = "<span style='color: red;'>Please enter a valid non-negative integer.</span>";
+            return;
+        }
+
+        let factorial = 1;
+        for (let i = 1; i <= num; i++) {
+            factorial *= i;
+        }
+
+        resultElement.innerText = `The factorial of ${num} is: ${factorial}`;
+    }
+</script>
+
+</body>
+</html>
